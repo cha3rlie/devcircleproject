@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solace</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            background-image: url(screen.png);
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        /* HEADER */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+        }
+
+        .logo img {
+            width: 150px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: black;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+
+        nav select {
+            border: none;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+
+        .sam {
+            background: white;
+            color: blue;
+            border: 1px solid blue;
+            border-radius: 5px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .myimage {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 3rem 2rem;
+            gap: 3rem;
+        }
+
+        .mine {
+            max-width: 500px;
+        }
+
+        .sma {
+            color: rgba(255, 140, 0, 0.7);
+        }
+
+        .mine h1 {
+            font-size: 42px;
+            line-height: 1.2;
+        }
+
+        .mine p {
+            margin: 1rem 0;
+            font-size: 18px;
+        }
+
+        button {
+            background: blue;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .myimage img {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* STATS */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .stats p {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        /* BOX SECTION */
+        .bex {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .boxx {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 1rem 2rem;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 0 6px black;
+            width: 300px;
+            text-align: center;
+        }
+
+        .text {
+            background: grey;
+            border-radius: 50%;
+            display: inline-block;
+            padding: 1rem;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        /* TESTIMONIALS */
+        .much {
+            background-color: black;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .much h5 {
+            color: blue;
+        }
+
+        hr {
+            margin: 2rem auto;
+            width: 50%;
+        }
+
+        /* FINAL CTA */
+        .almos {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        footer {
+            background-color: grey;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* ========================= */
+        /* MOBILE RESPONSIVE */
+        /* ========================= */
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+            }
+
+            .myimage {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .mine h1 {
+                font-size: 30px;
+            }
+
+            .myimage img {
+                width: 250px;
+                height: 250px;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .box {
+                width: 90%;
+            }
+
+            hr {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo">
+            <img src="IMG_1224.jpg" alt="Logo">
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <select>
+                <option>Pages</option>
+            </select>
+            <select>
+                <option>Blog</option>
+            </select>
+            <a href="#">Contact Us</a>
+            <button class="sam">Upload Design</button>
+        </nav>
+    </div>
+
+    <!-- HERO -->
+    <section class="myimage" id="home">
+        <div class="mine">
+            <p class="sma">Transforming ideas into reality</p>
+            <h1>Transform<br>Your Online<br>Presence</h1>
+            <p>
+                Reveal the ultimate code theme that’s lightweight,
+                modifiable, and user-friendly.
+            </p>
+            <button>Get a quote</button>
+        </div>
+
+        <img src="Pictures/shot.png+.png" alt="Hero Image">
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div>
+            <p>4,652</p>
+            <h6>Clients</h6>
+        </div>
+        <div>
+            <p>27,525</p>
+            <h6>Completed Projects</h6>
+        </div>
+        <div>
+            <p>25y</p>
+            <h6>Experience</h6>
+        </div>
+    </section>
+
+    <!-- BOXES -->
+    <div class="bex">
+        <h6>Templates Category</h6>
+        <h2>Designs for every need</h2>
+        <p>Each design is optimized for usability and efficiency</p>
+    </div>
+
+    <section class="boxx">
+        <div class="box">
+            <p class="text">⏳</p>
+            <h4>E-commerce</h4>
+            <p>Easy product management with smooth user experience.</p>
+        </div>
+        <div class="box">
+            <p class="text">🏘</p>
+            <h4>Real Estate</h4>
+            <p>Elegant layouts with maps and search functionality.</p>
+        </div>
+        <div class="box">
+            <p class="text">⚙</p>
+            <h4>Technology</h4>
+            <p>Modern designs for tech companies and startups.</p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="much">
+        <h6>Testimonials</h6>
+        <h2>Your perfect template partner</h2>
+        <p>"Solace templates are easy to customize and professional."</p>
+        <h5>Michael Lean</h5>
+        <h4>Mechanical Engineer</h4>
+        <hr>
+        <p>"High quality templates with amazing support."</p>
+        <h5>Sarah Grealish</h5>
+        <h4>Product Designer</h4>
+    </section>
+
+    <!-- FINAL -->
+    <div class="almos">
+        <h1>Turn imagination into reality</h1>
+        <p>Unlock advanced features and take your website to the next level.</p>
+        <br>
+        <button>Get Started</button>
+    </div>
+
+    <footer>
+        &copy; Solace. All rights reserved.
+    </footer>
+
+</body>
+</html>

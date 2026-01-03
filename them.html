@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>C-TECHLINE</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg-1:#0b0f14;         /* deep space */
+      --bg-2:#0e1220;         /* night navy */
+      --neon-a:#00e5ff;       /* neon blue */
+      --neon-b:#00ffa3;       /* neon green */
+      --glass:#0b0f14cc;      /* glass base */
+      --text:#e6f4ff;
+      --muted:#9fb3c8;
+      --shadow:0 10px 40px rgba(0,255,200,.18), 0 8px 24px rgba(0,229,255,.12);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--text); background: radial-gradient(1200px 800px at -10% -10%, rgba(0,229,255,.18), transparent 60%),
+                 radial-gradient(1200px 900px at 110% 20%, rgba(0,255,163,.14), transparent 55%),
+                 linear-gradient(180deg, var(--bg-1), var(--bg-2));
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      overflow-x:hidden;
+    }
+
+    /* Subtle grid backdrop */
+    body:before{
+      content:""; position:fixed; inset:0; pointer-events:none; opacity:.05;
+      background-image: linear-gradient(transparent 23px, rgba(255,255,255,.2) 24px),
+                        linear-gradient(90deg, transparent 23px, rgba(255,255,255,.2) 24px);
+      background-size:24px 24px;
+    }
+
+    /* Container */
+    .wrap{ width:min(1200px, 92%); margin:0 auto; }
+
+    /* ===== NAVBAR ===== */
+    .nav{ position:sticky; top:0; z-index:50; backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(5,9,16,.75), rgba(5,9,16,.35));
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{ display:flex; align-items:center; justify-content:space-between; height:72px; }
+
+    .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; }
+    .logo{
+      width:32px; height:32px; border-radius:10px; position:relative; isolation:isolate; background:#061018; border:1px solid rgba(255,255,255,.1);
+      box-shadow: inset 0 0 0 1px rgba(0,255,200,.15), 0 0 24px rgba(0,255,163,.2);
+    }
+    .logo:before{ content:""; position:absolute; inset:2px; border-radius:8px; background:linear-gradient(135deg, var(--neon-a), var(--neon-b)); filter:blur(6px); opacity:.4; z-index:-1 }
+    .brand span{ font-family:'Orbitron', sans-serif; letter-spacing:.2em; font-weight:800; font-size:1.05rem; background:linear-gradient(90deg,var(--neon-a),var(--neon-b),var(--neon-a)); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 18px rgba(0,255,200,.35);
+    }
+
+    .links{ display:flex; gap:28px; list-style:none; margin:0; padding:0; }
+    .links a{ color:var(--text); text-decoration:none; font-weight:600; font-size:.95rem; opacity:.85; position:relative; padding:10px 4px; transition:.25s ease; }
+    .links a:hover{ opacity:1; text-shadow:0 0 12px rgba(0,255,200,.5); }
+    .links a:after{ content:""; position:absolute; left:0; right:100%; bottom:6px; height:2px; background:linear-gradient(90deg,var(--neon-a),var(--neon-b)); transition:right .25s ease; border-radius:2px }
+    .links a:hover:after{ right:0 }
+
+    .cta{ display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; font-weight:700; color:#061018; border:1px solid rgba(255,255,255,.15);
+      background:linear-gradient(90deg,var(--neon-a),var(--neon-b)); box-shadow: var(--shadow); text-decoration:none }
+    .cta i{font-size:1.1rem}
+
+    /* Burger */
+    .burger{ display:none; width:44px; height:44px; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); align-items:center; justify-content:center; cursor:pointer; }
+    .bar{ width:22px; height:2px; background:#fff; position:relative; transition:.35s ease }
+    .bar:before,.bar:after{ content:""; position:absolute; left:0; width:22px; height:2px; background:#fff; transition:.35s ease }
+    .bar:before{ transform:translateY(-6px) }
+    .bar:after{ transform:translateY(6px) }
+    .burger.active .bar{ background:transparent }
+    .burger.active .bar:before{ transform:rotate(45deg) }
+    .burger.active .bar:after{ transform:rotate(-45deg) }
+
+    /* Mobile menu */
+    .drawer{ display:none; }
+    .drawer.open{ display:block; }
+    .drawer-inner{ padding:14px 0 20px; display:flex; flex-direction:column; gap:10px; }
+    .drawer-inner a{ padding:12px 14px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1); border-radius:12px; text-decoration:none; color:var(--text); font-weight:600 }
+
+    /* ===== HERO (portfolio-like) ===== */
+    .hero{ padding: clamp(96px, 12vw, 140px) 0 64px; position:relative }
+    .hero-grid{ display:grid; grid-template-columns: 1.15fr 1fr; gap:44px; align-items:center }
+
+    /* Left: Image card */
+    .card{
+      position:relative; border-radius:28px; overflow:hidden; border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      backdrop-filter: blur(14px); box-shadow: var(--shadow);
+      transform-style:preserve-3d; perspective:1000px;
+    }
+    .card img{ width:100%; height:560px; object-fit:cover; display:block; filter:saturate(1.05) contrast(1.02) }
+    .chip{ position:absolute; top:18px; left:18px; padding:8px 12px; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; border-radius:999px; color:#061018; background:linear-gradient(90deg,var(--neon-a),var(--neon-b)); box-shadow: var(--shadow) }
+
+    /* Right: Text stack */
+    .tag{ color:var(--muted); text-transform:uppercase; letter-spacing:.28em; font-size:.78rem; font-weight:700 }
+    h1{ font-size: clamp(36px, 4.4vw, 64px); line-height:1.08; margin:.35em 0 .2em; font-weight:800 }
+    .neon{ background:linear-gradient(90deg,var(--neon-a),var(--neon-b),var(--neon-a)); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 30px rgba(0,255,200,.25) }
+    .lead{ color:var(--muted); font-size: clamp(14px, 1.2vw, 18px); line-height:1.7 }
+
+    .actions{ margin-top:22px; display:flex; flex-wrap:wrap; gap:14px }
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:14px 18px; border-radius:14px; font-weight:700; text-decoration:none; position:relative;
+      border:1px solid rgba(255,255,255,.12); backdrop-filter: blur(8px);
+      transition:.25s ease; will-change:transform, box-shadow
+    }
+
+       .box {
+        display: flex;
+        justify-content: space-around;
+       }
+
+
+       .dox {
+         color:var(--text);
+         background:rgba(255,255,255,.04) ;
+        padding: 2rem;
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+       }
+
+       .dox:hover {
+       box-shadow:  30px 220px rgba(0,255,200,.18), 20 200px 150px rgba(0,229,255,.12);
+        transform:translateY(-19px) 
+       }
+
+       .imo 
+       {
+        font-size: x-large;
+        color: var(--muted);
+       }
+       .top {
+        text-align: center;
+        padding-bottom: 1rem;
+       }
+
+       .mox {
+        display: flex;
+        justify-content: space-around;
+        margin-top: 6rem;
+       }
+
+    .btn-primary{ color:#061018; background:linear-gradient(90deg,var(--neon-a),var(--neon-b)); box-shadow: var(--shadow) }
+    .btn-primary:hover{ transform:translateY(-2px) }
+    .btn-ghost{ color:var(--text); background:rgba(255,255,255,.04) }
+    .btn-ghost:hover{ background:rgba(255,255,255,.07) }
+
+    /* Socials */
+    .socials{ margin-top:18px; display:flex; gap:12px }
+    .socials a{ width:42px; height:42px; display:grid; place-items:center; border-radius:12px; color:var(--text); text-decoration:none;
+      background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); transition:.25s ease }
+    .socials a:hover{ transform:translateY(-2px); box-shadow:0 8px 22px rgba(0,255,200,.18) }
+
+    /* Subtle entrance animations */
+    .fade-up{ opacity:0; transform:translateY(18px); animation:fadeUp .7s .1s forwards ease-out }
+    .fade-up:nth-child(2){ animation-delay:.2s }
+    .fade-up:nth-child(3){ animation-delay:.3s }
+    @keyframes fadeUp{ to{opacity:1; transform:none} }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px){
+      .hero-grid{ grid-template-columns:1fr; gap:28px }
+      .card img{ height:440px }
+      .nav-inner{ height:68px }
+    }
+    @media (max-width: 820px){
+      .links{ display:none }
+      .burger{ display:flex }
+      .cta{ display:none }
+    }
+    @media (max-width: 540px){
+      .wrap{ width:92% }
+      .card img{ height:360px }
+    }
+
+    /* ===== MOBILE RESPONSIVENESS ===== */
+@media (max-width: 900px) {
+  .box,
+  .mox {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .dox {
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .actions {
+    justify-content: center;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .card img {
+    height: auto;
+    max-height: 320px;
+  }
+
+  .card {
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  form div {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .hero {
+    padding-top: 80px;
+  }
+
+  .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#" aria-label="BagX Home">
+        <div class="logo"></div>
+        <span>C-TECHLINE</span>
+      </a>
+
+      <ul class="links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#About">About</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#contact" class="cta"><i class='bx bx-shopping-bag' ></i>Contact us</a>
+
+      <button class="burger" id="burger" aria-label="Open menu"><span class="bar"></span></button>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="wrap drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-inner">
+        <a href="#home">Home</a>
+        <a href="#About">About</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <main id="home" class="hero">
+    <div class="wrap hero-grid">
+      <!-- Left: image glass card -->
+      <div class="card fade-up" id="tiltCard">
+        <span class="chip">Signature Drop</span>
+        <img src="shoeleg.png" alt="Premium backpacks" />
+      </div>
+
+      <!-- Right: text content -->
+      <section class="fade-up">
+        <div class="tag">bringing ideas to life</div>
+        <h1>Hey, we’re<br> <span class="neon">C-TECHLINE</span><br>Crafting premium packs for bold moves.</h1>
+        <p class="lead">we are front end developer, called C-TECHLINE, as a dedicated web developer witha focus on creating, fast, responsive, and suitable web applications. with a strong foundation in HTML, CSS, JAVASCRIPT, REACT, i bring ideas to life and help business thrive online </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#shop"><i class='bx bx-cart' ></i> Explore Collection</a>
+          <a class="btn btn-ghost" href="#about"><i class='bx bx-play'></i> See how it’s made</a>
+        </div>
+        <div class="socials">
+          <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'>🐦</i></a>
+          <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'>📦</i></a>
+          <a href="#" aria-label="Facebook"><i class='bx bxl-facebook' >🔎</i></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <h1 id="About" class="top">OUR <span class="neon">SERVICES</span></h1>
+ <section  class="box">
+<div class="dox"><p class="imo">🕸</p><h2><span class="neon"> Web Development</span></h2>
+<p>Building responsive and dynamic website<br>using the layout web technologies</p></div>
+<div class="dox"><p class="imo">📃</p><h2><span class="neon">Content Creation</span></h2>
+<p>creating engaging and informative content<br>to drive website traffic and conversion</p></div>
+<div class="dox"><p class="imo">🏛</p><h2><span class="neon">Digital Marketing</span></h2>
+<p>Marketing stratagies and tatics to drive<br>to drive website traffic and conversion</p></div>
+ </section>
+
+ <section  class="mox">
+    <div class="dox">
+        <P class="imo">🖌</P>
+        <H2><span class="neon">UI/UX Design</span></H2>
+        <p>UI/UX designs focusing on creating interactive<br> and visually according user interface</p>
+    </div>
+    <div class="dox">
+        <p class="imo">🎨</p>
+        <h2><span class="neon">Graphics Design</span></h2>
+        <p>Building responsive and dynamic websites<br>using the label web introductions</p>
+    </div>
+    <div class="dox">
+        <p class="imo">📝</p>
+        <h2><span class="neon">SEO Optimization</span></h2>
+        <p>optimizing website content for search<br>engines to improve visibility and ranking</p>
+    </div>
+
+ </section>
+
+  <section id="contact" class="wrap" style="padding:0 0 120px">
+    <h2 style="margin:0 0 14px; font-size:clamp(28px,3.2vw,40px)">Get in <span class="neon">Touch</span></h2>
+    <form onsubmit="event.preventDefault(); alert('Thanks! We\'ll reach out soon.');" style="max-width:760px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12); padding:22px; border-radius:18px; backdrop-filter:blur(8px)">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px">
+        <input required placeholder="Name" style="padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:var(--text); outline:none">
+        <input type="email" required placeholder="Email" style="padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:var(--text); outline:none">
+      </div>
+      <textarea required placeholder="Message" rows="4" style="margin-top:12px; width:100%; padding:14px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:var(--text); outline:none"></textarea>
+      <div style="margin-top:12px; display:flex; justify-content:flex-end">
+        <button class="btn btn-primary" type="submit"><i class='bx bx-send'></i> Send</button>
+      </div>
+    </form>
+     <div class="socials">
+          <a href="#" aria-label="Twitter"><i class='bx bxl-twitter'>🐦</i></a>
+          <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'>📦</i></a>
+          <a href="#" aria-label="Facebook"><i class='bx bxl-facebook' >🔎</i></a>
+        </div>
+  </section>
+  
+
+  <footer style="border-top:1px solid rgba(255,255,255,.08); padding:22px 0; text-align:center; color:var(--muted)">© <span id="year"></span> BagX. All rights reserved.</footer>
+
+  <script>
+    // Mobile menu
+    const burger = document.getElementById('burger');
+    const drawer = document.getElementById('drawer');
+    burger.addEventListener('click', ()=>{
+      burger.classList.toggle('active');
+      drawer.classList.toggle('open');
+      drawer.setAttribute('aria-hidden', !drawer.classList.contains('open'));
+    });
+
+    // Close drawer when clicking a link (mobile)
+    drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+      burger.classList.remove('active');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+    }));
+
+    // Tilt/parallax on the image card for futuristic feel
+    const card = document.getElementById('tiltCard');
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const cx = r.left + r.width/2; const cy = r.top + r.height/2;
+      const dx = (e.clientX - cx) / r.width;  // -0.5..0.5
+      const dy = (e.clientY - cy) / r.height; // -0.5..0.5
+      card.style.transform = `rotateY(${dx*10}deg) rotateX(${ -dy*10}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform = 'rotateY(0) rotateX(0)'; });
+
+    // Smooth scroll for in-page links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){ e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      })
+    })
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
